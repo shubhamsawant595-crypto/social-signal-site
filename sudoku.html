@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sudoku — The Social Signal</title>
+<meta name="claude:search" content="A playable Sudoku number puzzle on a 9×9 grid with Easy, Medium, Hard and Expert levels. Fill each row, column and box with 1–9, using pencil notes, hints, undo and a timer. Clean black-and-white board with a red accent.">
 <meta name="description" content="Play Sudoku in your browser: four difficulty levels, pencil notes, hints and undo.">
 <link rel="preconnect" href="https://api.fontshare.com">
 <link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&f[]=general-sans@400,500,600&f[]=space-mono@400,700&display=swap" rel="stylesheet">
@@ -324,7 +325,7 @@ aside kbd{font-family:'Space Mono',monospace; font-size:11px; background:var(--g
       const st = stats();
       st.won++;
       if (!st.best[S.diff] || S.time < st.best[S.diff]) st.best[S.diff] = S.time;
-      localStorage.setItem('sudoku-stats', JSON.stringify(st));
+      try { localStorage.setItem('sudoku-stats', JSON.stringify(st)); } catch {}
       render();
     }
   }
@@ -343,8 +344,14 @@ aside kbd{font-family:'Space Mono',monospace; font-size:11px; background:var(--g
   function stopTimer() { clearInterval(timerId); timerId = null; }
 
   // ---------- persistence ----------
-  const save = () => localStorage.setItem('sudoku-game', JSON.stringify(S));
-  const stats = () => JSON.parse(localStorage.getItem('sudoku-stats') || '{"won":0,"best":{}}');
+  const save = () => { try { localStorage.setItem('sudoku-game', JSON.stringify(S)); } catch {} };
+  const stats = () => { try { return JSON.parse(localStorage.getItem('sudoku-stats')) || { won: 0, best: {} }; } catch { return { won: 0, best: {} }; } };
+  // two-tap confirmation (native confirm() is blocked in some embeds)
+  function armed(btn, label, fn) {
+    if (btn.dataset.armed) { clearTimeout(+btn.dataset.armed); delete btn.dataset.armed; btn.textContent = btn.dataset.orig; return fn(); }
+    btn.dataset.orig = btn.textContent; btn.textContent = label;
+    btn.dataset.armed = setTimeout(() => { delete btn.dataset.armed; btn.textContent = btn.dataset.orig; }, 2500);
+  }
 
   // ---------- render ----------
   function buildBoard() {
@@ -429,14 +436,14 @@ aside kbd{font-family:'Space Mono',monospace; font-size:11px; background:var(--g
   $('eraseBtn').onclick = erase;
   $('hintBtn').onclick = hint;
   $('notesBtn').onclick = () => { S.notesMode = !S.notesMode; render(); save(); };
-  $('newBtn').onclick = () => newGame();
   $('ovNew').onclick = () => newGame();
-  $('restartBtn').onclick = () => { if (confirm('Restart this puzzle? Your progress will be cleared.')) restart(); };
+  $('restartBtn').onclick = e => armed(e.currentTarget, 'Tap again to restart', restart);
+  $('newBtn').onclick = e => (S.over || !S.history.length) ? newGame() : armed(e.currentTarget, 'Tap again for new', () => newGame());
   $('ovRetry').onclick = () => { S.over = false; S.mistakes = MAX_MISTAKES - 1; startTimer(); render(); save(); };
   $('diffs').addEventListener('click', e => {
     const d = e.target.closest('button')?.dataset.d;
     if (!d) return;
-    if (!S.over && S.history.length && !confirm(`Start a new ${d} game? Current progress will be lost.`)) return;
+    if (!S.over && S.history.length) { const b = e.target.closest('button'); return armed(b, 'Tap again', () => newGame(d)); }
     newGame(d);
   });
 
