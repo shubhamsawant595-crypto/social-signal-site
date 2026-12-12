@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CLAUDE 101 — From Beginner to Building Income with AI</title>
+<meta name="description" content="The practical guide to using Claude AI for freelancing, digital products and online business. 177 pages, 17 chapters, 200+ copy-and-paste prompts, 10 income projects and a 30-day action plan.">
+<meta property="og:title" content="CLAUDE 101 — From Beginner to Building Income with AI">
+<meta property="og:description" content="Turn Claude into a practical business tool: services, products, pricing, clients and a 30-day plan. 200+ prompts included.">
+<meta property="og:image" content="assets/img/cover.jpg">
+<meta property="og:type" content="product">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="assets/fonts/Inter-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Inter';font-weight:400;font-display:swap;src:url(assets/fonts/Inter-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-weight:500;font-display:swap;src:url(assets/fonts/Inter-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-weight:600;font-display:swap;src:url(assets/fonts/Inter-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-weight:700;font-display:swap;src:url(assets/fonts/Inter-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-weight:800;font-display:swap;src:url(assets/fonts/Inter-800-normal.woff2) format('woff2')}
+@font-face{font-family:'Source Serif 4';font-weight:400;font-display:swap;src:url(assets/fonts/SourceSerif4-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Source Serif 4';font-weight:400;font-style:italic;font-display:swap;src:url(assets/fonts/SourceSerif4-400-italic.woff2) format('woff2')}
+@font-face{font-family:'Source Serif 4';font-weight:600;font-display:swap;src:url(assets/fonts/SourceSerif4-600-normal.woff2) format('woff2')}
+
+:root{
+  --ink:#0f0f14; --ink-2:#3b3b46; --mute:#6b6b78; --line:#e7e5ee; --soft:#f6f4fb; --paper:#fff;
+  --night:#0b0a10; --purple:#5b3fd1; --purple-2:#7c63e6; --lilac:#b5a5ff; --purple-soft:#efebfc;
+  --sans:'Inter',system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif; --serif:'Source Serif 4',Georgia,serif;
+  --maxw:1160px; --r:14px; --ease:cubic-bezier(.16,.84,.24,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--ink);background:var(--paper);line-height:1.6;font-size:17px;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
+@media(max-width:700px){.wrap{padding:0 20px}body{font-size:16px}}
+h1,h2,h3{letter-spacing:-.03em;line-height:1.06;font-weight:800}
+h2{font-size:clamp(30px,4.2vw,48px);margin-bottom:18px}
+h3{font-size:20px;letter-spacing:-.015em;line-height:1.25;font-weight:700}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--purple);margin-bottom:16px;display:block}
+.lede{font-family:var(--serif);font-size:clamp(18px,2vw,21px);color:var(--ink-2);line-height:1.55;max-width:680px}
+section{padding:110px 0}
+@media(max-width:700px){section{padding:76px 0}}
+a:focus-visible,button:focus-visible{outline:2px solid var(--purple-2);outline-offset:3px;border-radius:6px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:16px;padding:16px 26px;border-radius:999px;text-decoration:none;border:none;cursor:pointer;transition:transform .25s var(--ease),background .25s,box-shadow .25s;font-family:inherit}
+.btn-primary{background:var(--purple);color:#fff;box-shadow:0 10px 30px -10px rgba(91,63,209,.7)}
+.btn-primary:hover{background:#4c32bd;transform:translateY(-2px)}
+.btn-ghost{color:#fff;border:1.5px solid rgba(255,255,255,.28);background:transparent}
+.btn-ghost:hover{border-color:#fff}
+.btn-light{color:var(--ink);border:1.5px solid var(--line);background:#fff}
+.btn-light:hover{border-color:var(--ink)}
+.btn .arr{transition:transform .25s var(--ease)} .btn:hover .arr{transform:translateX(3px)}
+
+/* nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+.nav.scrolled{background:rgba(11,10,16,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:rgba(255,255,255,.08)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:70px}
+.logo{color:#fff;font-weight:800;letter-spacing:-.02em;text-decoration:none;font-size:18px}
+.logo span{color:var(--lilac)}
+.nav ul{display:flex;gap:30px;list-style:none}
+.nav ul a{color:rgba(255,255,255,.75);text-decoration:none;font-size:14.5px;font-weight:500}
+.nav ul a:hover{color:#fff}
+.nav .btn{padding:10px 18px;font-size:14px}
+@media(max-width:860px){.nav ul{display:none}}
+
+/* hero */
+.hero{background:var(--night);color:#fff;position:relative;overflow:hidden;padding:150px 0 110px}
+.hero::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:46px 46px;mask-image:radial-gradient(ellipse at 60% 40%,#000 30%,transparent 75%)}
+.hero .glow{position:absolute;width:720px;height:720px;right:-140px;top:-40px;border-radius:50%;background:radial-gradient(circle,rgba(124,99,230,.55),rgba(91,63,209,.12) 50%,transparent 70%);pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:60px;align-items:center}
+.hero .eyebrow{color:var(--lilac)}
+.hero h1{font-size:clamp(42px,6.2vw,76px);margin-bottom:24px}
+.hero h1 em{font-style:normal;color:var(--lilac)}
+.hero .lede{color:rgba(255,255,255,.76);margin-bottom:34px}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.hero-price{margin-top:26px;font-size:14px;color:rgba(255,255,255,.6)}
+.hero-price b{color:#fff;font-size:16px}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr;gap:50px}.hero{padding-top:120px}}
+
+/* book mockup */
+.book-stage{perspective:1800px;display:flex;justify-content:center}
+.book{position:relative;width:min(340px,78vw);aspect-ratio:210/297;transform:rotateY(-24deg) rotateX(6deg);transform-style:preserve-3d;transition:transform .8s var(--ease);animation:float 7s ease-in-out infinite}
+.book:hover{transform:rotateY(-10deg) rotateX(3deg)}
+.book img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:3px 8px 8px 3px;box-shadow:0 40px 80px -20px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.06)}
+.book::before{content:'';position:absolute;top:2%;bottom:2%;right:-16px;width:16px;background:repeating-linear-gradient(90deg,#f4f2f8 0 1px,#dcd8e6 1px 2px);transform:rotateY(90deg) translateZ(0);transform-origin:left;border-radius:0 3px 3px 0}
+.book::after{content:'';position:absolute;inset:0;border-radius:3px 8px 8px 3px;background:linear-gradient(90deg,rgba(255,255,255,.18) 0,rgba(255,255,255,0) 3%,rgba(0,0,0,.25) 4%,rgba(255,255,255,0) 7%);pointer-events:none}
+@keyframes float{0%,100%{translate:0 0}50%{translate:0 -10px}}
+
+/* stats strip */
+.stats{background:var(--night);border-top:1px solid rgba(255,255,255,.08);padding:0}
+.stats .wrap{display:grid;grid-template-columns:repeat(5,1fr)}
+.stat{padding:30px 10px;text-align:center;border-left:1px solid rgba(255,255,255,.08);color:#fff}
+.stat:first-child{border-left:none}
+.stat b{display:block;font-size:34px;font-weight:800;letter-spacing:-.03em;color:#fff}
+.stat span{font-size:13px;color:rgba(255,255,255,.6)}
+@media(max-width:760px){.stats .wrap{grid-template-columns:repeat(2,1fr)}.stat{border-left:none;border-top:1px solid rgba(255,255,255,.08)}.stat:last-child{grid-column:1/-1}}
+
+/* problem */
+.problem .wrap{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:start}
+.quote{font-family:var(--serif);font-size:clamp(24px,2.8vw,34px);line-height:1.3;letter-spacing:-.01em;color:var(--ink)}
+.quote em{color:var(--purple);font-style:italic}
+.problem p+p{margin-top:16px}
+.problem .body p{color:var(--ink-2)}
+@media(max-width:860px){.problem .wrap{grid-template-columns:1fr;gap:30px}}
+
+/* parts */
+.parts{background:var(--soft)}
+.parts-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:48px}
+.part{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:28px 24px;border-top:3px solid var(--purple);transition:transform .3s var(--ease),box-shadow .3s}
+.part:hover{transform:translateY(-4px);box-shadow:0 20px 40px -24px rgba(40,20,120,.35)}
+.part .n{font-size:12px;font-weight:700;letter-spacing:.2em;color:var(--purple);margin-bottom:14px}
+.part h3{margin-bottom:10px}
+.part p{font-size:15px;color:var(--mute)}
+@media(max-width:960px){.parts-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.parts-grid{grid-template-columns:1fr}}
+
+/* inside / preview */
+.preview-row{display:flex;gap:22px;overflow-x:auto;padding:40px 4px 30px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+.preview-row figure{flex:0 0 min(300px,72vw);scroll-snap-align:start}
+.preview-row img{border-radius:8px;border:1px solid var(--line);box-shadow:0 24px 50px -28px rgba(20,10,60,.45);transition:transform .35s var(--ease)}
+.preview-row figure:hover img{transform:translateY(-6px)}
+.preview-row figcaption{font-size:14px;color:var(--mute);margin-top:12px}
+.preview-row figcaption b{color:var(--ink);display:block;font-size:15px}
+
+/* chapters */
+.chapters{display:grid;grid-template-columns:1fr 1fr;gap:0 60px;margin-top:44px}
+.ch-group h4{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--purple);margin:26px 0 8px}
+.ch{display:flex;gap:16px;padding:13px 0;border-bottom:1px solid var(--line);font-size:16px}
+.ch i{font-style:normal;font-weight:700;color:var(--mute);font-size:13px;min-width:24px;padding-top:2px}
+.ch span{font-weight:600}
+.ch small{display:block;color:var(--mute);font-size:14px;font-weight:400;margin-top:2px}
+@media(max-width:860px){.chapters{grid-template-columns:1fr}}
+
+/* features */
+.features{background:var(--night);color:#fff}
+.features .lede{color:rgba(255,255,255,.72)}
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.1);border-radius:var(--r);overflow:hidden;margin-top:50px}
+.feat{background:var(--night);padding:32px 28px}
+.feat .ic{width:40px;height:40px;border-radius:10px;background:rgba(124,99,230,.18);color:var(--lilac);display:grid;place-items:center;font-weight:800;margin-bottom:18px}
+.feat h3{color:#fff;margin-bottom:8px;font-size:18px}
+.feat p{color:rgba(255,255,255,.65);font-size:15px}
+@media(max-width:900px){.feat-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.feat-grid{grid-template-columns:1fr}}
+
+/* sample prompt */
+.prompt-demo{margin-top:50px;border:1px solid #d9d3f5;border-radius:14px;overflow:hidden;max-width:820px;background:#fff;box-shadow:0 30px 60px -40px rgba(40,20,120,.5)}
+.prompt-demo .head{background:var(--purple-soft);padding:12px 18px;display:flex;gap:12px;align-items:center;font-size:14px;font-weight:600;color:#2a1d6b;border-bottom:1px solid #d9d3f5}
+.prompt-demo .tag{background:var(--purple);color:#fff;font-size:11px;font-weight:800;letter-spacing:.18em;padding:3px 8px;border-radius:4px}
+.prompt-demo pre{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;line-height:1.65;padding:22px 22px;white-space:pre-wrap;color:#22212b}
+.prompt-demo pre mark{background:#efebfc;color:var(--purple);padding:0 3px;border-radius:3px}
+
+/* who */
+.who-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:44px}
+.who-card{border:1px solid var(--line);border-radius:var(--r);padding:32px}
+.who-card.yes{border-color:#d9d3f5;background:linear-gradient(180deg,#faf9ff,#fff)}
+.who-card h3{margin-bottom:16px}
+.who-card ul{list-style:none}
+.who-card li{padding:9px 0 9px 30px;position:relative;border-bottom:1px dashed var(--line);font-size:16px;color:var(--ink-2)}
+.who-card li:last-child{border-bottom:none}
+.who-card li::before{position:absolute;left:0;top:9px;font-weight:800}
+.who-card.yes li::before{content:'✓';color:var(--purple)}
+.who-card.no li::before{content:'✕';color:#c0392b}
+@media(max-width:760px){.who-grid{grid-template-columns:1fr}}
+
+/* pricing */
+.pricing{background:var(--soft)}
+.price-wrap{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.price-card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:40px;box-shadow:0 40px 80px -50px rgba(40,20,120,.55);position:relative}
+.badge{position:absolute;top:-14px;left:40px;background:var(--purple);color:#fff;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:6px 12px;border-radius:999px}
+.cur-toggle{display:inline-flex;background:var(--soft);border-radius:999px;padding:4px;margin-bottom:22px}
+.cur-toggle button{border:none;background:transparent;font:600 14px var(--sans);padding:8px 16px;border-radius:999px;cursor:pointer;color:var(--mute)}
+.cur-toggle button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.amount{font-size:64px;font-weight:800;letter-spacing:-.04em;line-height:1}
+.amount-note{color:var(--mute);font-size:15px;margin:8px 0 26px}
+.incl{list-style:none;margin-bottom:30px}
+.incl li{padding:8px 0 8px 30px;position:relative;font-size:16px}
+.incl li::before{content:'';position:absolute;left:0;top:13px;width:16px;height:16px;border-radius:50%;background:var(--purple-soft);box-shadow:inset 0 0 0 5px var(--purple)}
+.price-card .btn{width:100%;justify-content:center;font-size:17px;padding:18px}
+.secure{text-align:center;font-size:13px;color:var(--mute);margin-top:14px}
+.guarantee{display:flex;gap:16px;margin-top:26px;padding-top:22px;border-top:1px solid var(--line)}
+.guarantee .seal{flex:0 0 48px;height:48px;border-radius:50%;border:2px solid var(--purple);display:grid;place-items:center;color:var(--purple);font-weight:800;font-size:13px;white-space:nowrap}
+.guarantee p{font-size:14px;color:var(--ink-2)}
+@media(max-width:900px){.price-wrap{grid-template-columns:1fr;gap:40px}}
+
+/* faq */
+.faq-list{max-width:820px;margin-top:40px}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:22px 40px 22px 0;font-weight:600;font-size:18px;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:'+';position:absolute;right:4px;top:18px;font-size:26px;font-weight:400;color:var(--purple);transition:transform .3s var(--ease)}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 0 22px;color:var(--ink-2);max-width:740px}
+
+/* final cta */
+.final{background:var(--night);color:#fff;text-align:center;position:relative;overflow:hidden}
+.final::before{content:'';position:absolute;width:800px;height:800px;left:50%;top:-300px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,rgba(124,99,230,.4),transparent 65%)}
+.final .wrap{position:relative}
+.final h2{font-size:clamp(34px,5vw,60px);max-width:820px;margin:0 auto 22px}
+.final .lede{color:rgba(255,255,255,.72);margin:0 auto 36px}
+.final .hero-ctas{justify-content:center}
+
+footer{background:var(--night);color:rgba(255,255,255,.55);font-size:13px;padding:40px 0 50px;border-top:1px solid rgba(255,255,255,.08)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between}
+footer p{max-width:720px}
+footer a{color:rgba(255,255,255,.8)}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:14px 20px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:all .3s var(--ease);z-index:100;max-width:90vw}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* mobile sticky buy bar */
+.buybar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:12px 20px;display:none;align-items:center;justify-content:space-between;gap:12px;transform:translateY(100%);transition:transform .35s var(--ease)}
+.buybar.show{transform:none}
+.buybar strong{font-size:15px}
+.buybar span{display:block;font-size:12px;color:var(--mute)}
+.buybar .btn{padding:12px 18px;font-size:15px}
+@media(max-width:700px){.buybar{display:flex}}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Book","name":"CLAUDE 101: From Beginner to Building Income with AI","bookFormat":"https://schema.org/EBook","numberOfPages":177,"inLanguage":"en","publisher":{"@type":"Organization","name":"The Social Signal"},"description":"The complete practical guide to using Claude AI for skills, freelancing, digital products and online business."}
+</script>
+</head>
+<body>
+
+<!-- ======================================================================
+     STORE SETTINGS — edit these before going live.
+     1. Create your product on a checkout platform (e.g. Gumroad / Lemon Squeezy for
+        international buyers; Razorpay Payment Pages / Instamojo for UPI in India).
+     2. Paste the product checkout URLs below.
+     3. Set your prices. Only keep `laterPrice` if you really will raise the price.
+     ====================================================================== -->
+<script>
+window.STORE = {
+  INR: { price: "₹499", laterPrice: "₹799", checkout: "REPLACE_WITH_INDIA_CHECKOUT_LINK", note: "One-time payment · UPI, cards & netbanking" },
+  USD: { price: "$19",  laterPrice: "$29",  checkout: "REPLACE_WITH_INTERNATIONAL_CHECKOUT_LINK", note: "One-time payment · Cards & PayPal" },
+  refundDays: 14
+};
+</script>
+
+<nav class="nav" id="nav">
+  <div class="wrap">
+    <a href="#top" class="logo">CLAUDE <span>101</span></a>
+    <ul>
+      <li><a href="#inside">Inside the book</a></li>
+      <li><a href="#chapters">Chapters</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <a href="#pricing" class="btn btn-primary">Get the ebook</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="glow" aria-hidden="true"></div>
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">The practical AI income guide · 2027 edition</span>
+      <h1>Stop chatting with Claude. <em>Start earning with it.</em></h1>
+      <p class="lede">CLAUDE 101 takes you from complete beginner to offering real services, building digital products and winning your first paying clients with Claude AI, step by step, with no hype and no coding required.</p>
+      <div class="hero-ctas">
+        <a href="#pricing" class="btn btn-primary">Get CLAUDE 101 <span class="arr">→</span></a>
+        <a href="assets/CLAUDE-101-free-sample.pdf" class="btn btn-ghost" download>Read a free sample</a>
+      </div>
+      <p class="hero-price"><b data-price>$19</b> &nbsp;·&nbsp; Instant PDF download · <span data-refund>14</span>-day money-back guarantee</p>
+    </div>
+    <div class="book-stage">
+      <div class="book"><img src="assets/img/cover.jpg" alt="CLAUDE 101 ebook cover: From Beginner to Building Income with AI" width="600" height="848"></div>
+    </div>
+  </div>
+</header>
+
+<div class="stats" aria-label="What's included">
+  <div class="wrap">
+    <div class="stat"><b>177</b><span>pages</span></div>
+    <div class="stat"><b>17</b><span>chapters</span></div>
+    <div class="stat"><b>200+</b><span>copy-and-paste prompts</span></div>
+    <div class="stat"><b>10</b><span>income projects</span></div>
+    <div class="stat"><b>30</b><span>day action plan</span></div>
+  </div>
+</div>
+
+<section class="problem">
+  <div class="wrap">
+    <p class="quote reveal">Most people use Claude like a search engine with better manners. That's like buying a fully equipped workshop <em>and only using it to hang your coat.</em></p>
+    <div class="body reveal">
+      <p>You've heard AI can help you earn. But most guides stop at "write a blog post with AI" and leave you to work out the hard parts: <strong>what to sell, who will pay for it, how to price it and how to find clients.</strong></p>
+      <p>CLAUDE 101 is the book that covers those hard parts. Every money-making chapter follows the same 13-step playbook: the opportunity, why people pay, how Claude helps, the skills and tools you need, step-by-step implementation, exact prompts, a realistic example, finding customers, pricing, income scenarios, mistakes to avoid and an exercise to do today.</p>
+      <p>The money isn't in the AI itself. It comes from the problems you solve for people with it, and that's what this book teaches.</p>
+    </div>
+  </div>
+</section>
+
+<section class="parts" id="inside">
+  <div class="wrap">
+    <span class="eyebrow">What you'll learn</span>
+    <h2 class="reveal">Four parts. One clear path to income.</h2>
+    <p class="lede reveal">Built for complete beginners, students, freelancers, creators and small business owners. No technical background assumed.</p>
+    <div class="parts-grid">
+      <div class="part reveal"><div class="n">PART 1</div><h3>Understand Claude</h3><p>What Claude is, which plan you actually need (often the free one), and the prompting skills that separate professional work from generic AI filler.</p></div>
+      <div class="part reveal"><div class="n">PART 2</div><h3>Monetise it</h3><p>Seven full business playbooks: freelancing, social media, digital products, agencies, websites and apps, content businesses and automation.</p></div>
+      <div class="part reveal"><div class="n">PART 3</div><h3>Execute</h3><p>Ten ready-to-run income projects, client-acquisition scripts, a pricing framework for India, the UK and the US, and a day-by-day 30-day plan.</p></div>
+      <div class="part reveal"><div class="n">PART 4</div><h3>Go advanced</h3><p>Reusable workflows, specialised Projects, research and quality systems, 100 categorised prompts, plus the ethics and limits every professional must respect.</p></div>
+    </div>
+
+    <div class="preview-row" aria-label="Page previews">
+      <figure><img src="assets/img/p-chapter.jpg" alt="Chapter 4 opener: Freelancing with Claude" loading="lazy"><figcaption><b>10 freelance services</b>Workflows, prompts, buyers and prices for each</figcaption></figure>
+      <figure><img src="assets/img/p-workflow.jpg" alt="Freelance delivery workflow page with prompt boxes" loading="lazy"><figcaption><b>Step-by-step workflows</b>From discovery call to delivery</figcaption></figure>
+      <figure><img src="assets/img/p-projects.jpg" alt="10 Practical Income Projects comparison table" loading="lazy"><figcaption><b>10 income projects</b>Budget, difficulty, timeline and risks</figcaption></figure>
+      <figure><img src="assets/img/p-pricing.jpg" alt="Pricing chapter with market rate tables for India, UK and US" loading="lazy"><figcaption><b>Pricing for 3 markets</b>India, UK and US, all clearly illustrative</figcaption></figure>
+      <figure><img src="assets/img/p-30day.jpg" alt="30-day action plan with daily tasks" loading="lazy"><figcaption><b>Your first 30 days</b>Daily tasks and measurable milestones</figcaption></figure>
+      <figure><img src="assets/img/p-prompts.jpg" alt="100 Powerful Claude Prompts chapter" loading="lazy"><figcaption><b>100 power prompts</b>With use cases and how to customise them</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="chapters">
+  <div class="wrap">
+    <span class="eyebrow">Table of contents</span>
+    <h2 class="reveal">Everything inside</h2>
+    <div class="chapters">
+      <div class="ch-group">
+        <h4>Part 1 · Understanding Claude</h4>
+        <div class="ch"><i>01</i><div><span>Introduction to Claude AI</span><small>Models, how it works, Claude vs ChatGPT vs Gemini</small></div></div>
+        <div class="ch"><i>02</i><div><span>Setting Up Claude</span><small>Interface, Free vs paid plans, Projects, Artifacts, limits</small></div></div>
+        <div class="ch"><i>03</i><div><span>Mastering Claude</span><small>The prompting framework for professional-quality results</small></div></div>
+        <h4>Part 2 · Turning Claude into a money-making tool</h4>
+        <div class="ch"><i>04</i><div><span>Freelancing with Claude</span><small>10 services with workflows, prompts and pricing</small></div></div>
+        <div class="ch"><i>05</i><div><span>Building a Social Media Business</span><small>Audits, reels, captions, calendars, client reporting</small></div></div>
+        <div class="ch"><i>06</i><div><span>Making Money with Digital Products</span><small>Including a full ebook launch, start to finish</small></div></div>
+        <div class="ch"><i>07</i><div><span>Starting an AI-Powered Agency</span><small>Niche, packages, outreach, proposals, retention</small></div></div>
+        <div class="ch"><i>08</i><div><span>Website and App Creation</span><small>Artifacts, Claude Code and 5 beginner projects</small></div></div>
+        <div class="ch"><i>09</i><div><span>Affiliate Marketing and Content Businesses</span><small>SEO, YouTube scripts, newsletters, disclosure rules</small></div></div>
+      </div>
+      <div class="ch-group">
+        <div class="ch" style="margin-top:46px"><i>10</i><div><span>Business Automation with Claude</span><small>Beginner workflows to APIs, with real cost maths</small></div></div>
+        <h4>Part 3 · Real-world money-making projects</h4>
+        <div class="ch"><i>11</i><div><span>10 Practical Income Projects</span><small>Budgets, difficulty, steps, pricing, risks</small></div></div>
+        <div class="ch"><i>12</i><div><span>How to Find Paying Clients</span><small>Upwork, Fiverr, LinkedIn, cold email, walk-ins, plus scripts</small></div></div>
+        <div class="ch"><i>13</i><div><span>How to Price Your Services</span><small>Beginner to premium, retainers, profitability</small></div></div>
+        <div class="ch"><i>14</i><div><span>Your First 30 Days with Claude</span><small>Daily tasks and milestones to your first client</small></div></div>
+        <h4>Part 4 · Becoming an advanced Claude user</h4>
+        <div class="ch"><i>15</i><div><span>Advanced Claude Workflows</span><small>Projects, Artifacts, large documents, QA systems</small></div></div>
+        <div class="ch"><i>16</i><div><span>100 Powerful Claude Prompts</span><small>10 categories, ready to copy and customise</small></div></div>
+        <div class="ch"><i>17</i><div><span>Common Mistakes and Limitations</span><small>Accuracy, copyright, privacy, platform rules, ethics</small></div></div>
+        <div class="ch"><i>+</i><div><span>Glossary, resources and references</span><small>Official sources, checked December 2026</small></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="features">
+  <div class="wrap">
+    <span class="eyebrow" style="color:var(--lilac)">Why this book is different</span>
+    <h2 class="reveal">Built to be used, not just read.</h2>
+    <p class="lede reveal">Every chapter gives you something to do, not just something to think about.</p>
+    <div class="feat-grid">
+      <div class="feat reveal"><div class="ic">01</div><h3>200+ ready-to-use prompts</h3><p>Real working briefs with placeholders, tested for practical use, not one-line "magic prompts".</p></div>
+      <div class="feat reveal"><div class="ic">02</div><h3>Pricing for India, UK &amp; US</h3><p>Illustrative beginner-to-premium rates for every service, plus a profitability calculator method.</p></div>
+      <div class="feat reveal"><div class="ic">03</div><h3>Copy-paste client scripts</h3><p>Cold emails, DMs, proposals, discovery calls and objection handling you can adapt in minutes.</p></div>
+      <div class="feat reveal"><div class="ic">04</div><h3>Accurate and up to date</h3><p>Plans, models and features checked against Anthropic's official pages, with free and paid features kept clearly apart.</p></div>
+      <div class="feat reveal"><div class="ic">05</div><h3>Honest about income</h3><p>Realistic scenarios, real risks and zero guaranteed-income promises. It treats you like a business owner.</p></div>
+      <div class="feat reveal"><div class="ic">06</div><h3>Premium editorial design</h3><p>Clean layout, workflow diagrams, tables and checklists that are easy to follow on a phone or laptop.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="eyebrow">A taste of the prompts</span>
+    <h2 class="reveal">Professional briefs, not magic words.</h2>
+    <p class="lede reveal">Here's one of the 200+ prompts from Chapter 4. Every prompt is built the same way, with a role, context, format, rules and a safeguard against invented facts.</p>
+    <div class="prompt-demo reveal">
+      <div class="head"><span class="tag">PROMPT</span>Voice-of-customer mining (Chapter 4)</div>
+<pre>Below are <mark>[NUMBER]</mark> customer reviews for <mark>[BUSINESS/PRODUCT]</mark>. Analyse them and produce:
+1. The top 5 problems customers had before buying (with exact quotes).
+2. The top 5 outcomes they value most (with exact quotes).
+3. The top 3 objections or hesitations mentioned.
+4. 10 phrases customers use that we should reuse in our copy.
+5. A one-sentence summary of why people really buy.
+Use only what's in the reviews. Do not invent quotes.
+
+&lt;reviews&gt;
+<mark>[PASTE REVIEWS]</mark>
+&lt;/reviews&gt;</pre>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <span class="eyebrow">Is it right for you?</span>
+    <h2 class="reveal">Who this book is for</h2>
+    <div class="who-grid">
+      <div class="who-card yes reveal">
+        <h3>Perfect if you are…</h3>
+        <ul>
+          <li>A complete beginner who has never used Claude</li>
+          <li>A student looking to earn money online</li>
+          <li>A freelancer who wants to deliver faster and charge more</li>
+          <li>An employee building a second income stream</li>
+          <li>A content creator or social media manager</li>
+          <li>A small business owner who wants AI to save real hours</li>
+        </ul>
+      </div>
+      <div class="who-card no reveal">
+        <h3>Not for you if you want…</h3>
+        <ul>
+          <li>A "get rich quick" button or guaranteed income</li>
+          <li>To publish unedited AI content and hope for the best</li>
+          <li>A deep technical manual for AI engineers</li>
+          <li>Shortcuts that break platform rules or mislead clients</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pricing" id="pricing">
+  <div class="wrap price-wrap">
+    <div>
+      <span class="eyebrow">Get instant access</span>
+      <h2 class="reveal">One payment. Yours to keep.</h2>
+      <p class="lede reveal">The complete 177-page CLAUDE 101 ebook as a high-quality PDF, delivered instantly to your inbox. Read it on your phone, tablet or laptop.</p>
+      <p class="reveal" style="margin-top:22px;color:var(--ink-2)">Not sure yet? <a href="assets/CLAUDE-101-free-sample.pdf" download style="color:var(--purple);font-weight:600">Download the free sample</a>, which includes the introduction and the full prompting chapter.</p>
+    </div>
+    <div class="price-card reveal">
+      <span class="badge">Launch price</span>
+      <div class="cur-toggle" role="group" aria-label="Currency">
+        <button type="button" data-cur="INR" aria-pressed="false">₹ INR</button>
+        <button type="button" data-cur="USD" aria-pressed="true">$ USD</button>
+      </div>
+      <div class="amount" data-price>$19</div>
+      <p class="amount-note"><span data-note>One-time payment</span><span data-later></span></p>
+      <ul class="incl">
+        <li>CLAUDE 101 complete ebook (177-page PDF)</li>
+        <li>200+ copy-and-paste Claude prompts</li>
+        <li>10 step-by-step income projects</li>
+        <li>Outreach, proposal and pricing templates</li>
+        <li>30-day action plan with milestones</li>
+        <li>Free updates to this edition</li>
+      </ul>
+      <a href="#" class="btn btn-primary" data-buy>Buy now, instant download <span class="arr">→</span></a>
+      <p class="secure">Secure checkout · Delivered by email in minutes</p>
+      <div class="guarantee">
+        <div class="seal"><span data-refund>14</span>d</div>
+        <p><strong><span data-refund>14</span>-day money-back guarantee.</strong> If the book isn't useful to you, email us within <span data-refund>14</span> days of purchase for a full refund.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <span class="eyebrow">Questions</span>
+    <h2 class="reveal">Frequently asked questions</h2>
+    <div class="faq-list">
+      <details><summary>I've never used Claude. Is this too advanced?</summary><p>No. The book assumes no technical background. Part 1 walks you through creating an account, the interface, plans and prompting before any money-making chapter.</p></details>
+      <details><summary>Do I need to pay for Claude to use this book?</summary><p>No. Everything in Part 1 and most of the services can be started on Claude's free plan. The book explains exactly when upgrading to a paid plan makes sense (usually once you have your first paying client) and clearly marks which features are paid-only.</p></details>
+      <details><summary>Will I make money from this?</summary><p>Honestly: that depends on you. The book teaches skills, services and business methods, and gives realistic, clearly illustrative pricing and income scenarios. It does not promise or guarantee income. Readers who choose one path and follow the 30-day plan consistently put themselves in the strongest position.</p></details>
+      <details><summary>Is it relevant outside India, the UK or the US?</summary><p>Yes. The methods work anywhere Claude is available. Pricing examples are given for India, the UK and the US so you can benchmark your own market.</p></details>
+      <details><summary>What format is it, and how do I get it?</summary><p>A high-quality PDF (177 pages) that works on any phone, tablet or computer. You'll receive a download link by email immediately after payment.</p></details>
+      <details><summary>Is the information up to date?</summary><p>Claude's plans, models and features were checked against Anthropic's official pages in December 2026. AI products change quickly, so the book shows you where to confirm current details, and the core skills it teaches don't go out of date.</p></details>
+      <details><summary>Can I use the prompts for client work?</summary><p>Yes. You can use the prompts in your own work and your client work. You can't resell or republish the prompt collection as a product.</p></details>
+      <details><summary>What's your refund policy?</summary><p>If the book isn't useful to you, email us within <span data-refund>14</span> days of purchase for a full refund.</p></details>
+      <details><summary>Is this an official Anthropic product?</summary><p>No. CLAUDE 101 is an independent guide. It is not affiliated with, sponsored by or endorsed by Anthropic. Claude is a trademark of Anthropic PBC.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2 class="reveal">Turn what you know about Claude into skills, services and income.</h2>
+    <p class="lede reveal">Start today with the free sample, or get the complete guide and begin Day 1 of your 30-day plan tonight.</p>
+    <div class="hero-ctas">
+      <a href="#pricing" class="btn btn-primary">Get CLAUDE 101 for <span data-price>$19</span> <span class="arr">→</span></a>
+      <a href="assets/CLAUDE-101-free-sample.pdf" class="btn btn-ghost" download>Free sample</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>© 2026 The Social Signal. CLAUDE 101 is an independent publication and is not affiliated with, sponsored by or endorsed by Anthropic. Claude is a trademark of Anthropic PBC. Income figures in the book are illustrative examples, not guarantees of earnings.</p>
+    <p><a href="../index.html">The Social Signal</a></p>
+  </div>
+</footer>
+
+<div class="buybar" id="buybar"><div><strong>CLAUDE 101</strong><span><b data-price>$19</b> · instant PDF</span></div><a href="#" class="btn btn-primary" data-buy>Buy now</a></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  var S = window.STORE;
+  // Default currency: INR for visitors in India, USD otherwise.
+  var tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch(e){}
+  var cur = (tz === 'Asia/Kolkata' || tz === 'Asia/Calcutta' || /-IN$/i.test(navigator.language||'')) ? 'INR' : 'USD';
+  try { var saved = localStorage.getItem('c101-cur'); if (saved && S[saved]) cur = saved; } catch(e){}
+
+  function render(){
+    var c = S[cur];
+    document.querySelectorAll('[data-price]').forEach(function(el){ el.textContent = c.price; });
+    document.querySelectorAll('[data-note]').forEach(function(el){ el.textContent = c.note; });
+    document.querySelectorAll('[data-later]').forEach(function(el){ el.textContent = c.laterPrice ? ' · Price rises to ' + c.laterPrice + ' after launch' : ''; });
+    document.querySelectorAll('[data-refund]').forEach(function(el){ el.textContent = S.refundDays; });
+    document.querySelectorAll('[data-buy]').forEach(function(el){ el.setAttribute('href', c.checkout); });
+    document.querySelectorAll('[data-cur]').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.cur === cur ? 'true' : 'false'); });
+  }
+  document.querySelectorAll('[data-cur]').forEach(function(b){
+    b.addEventListener('click', function(){ cur = b.dataset.cur; try{localStorage.setItem('c101-cur', cur);}catch(e){} render(); });
+  });
+  render();
+
+  // Guard against going live with placeholder checkout links.
+  var toast = document.getElementById('toast'), tt;
+  document.querySelectorAll('[data-buy]').forEach(function(a){
+    a.addEventListener('click', function(e){
+      if (/^REPLACE_/.test(S[cur].checkout)) {
+        e.preventDefault();
+        toast.textContent = 'Checkout is opening soon. Please check back shortly.';
+        toast.classList.add('show'); clearTimeout(tt); tt = setTimeout(function(){ toast.classList.remove('show'); }, 3200);
+      }
+    });
+  });
+
+  // Nav background + mobile buy bar
+  var nav = document.getElementById('nav'), bar = document.getElementById('buybar'), pricing = document.getElementById('pricing');
+  function onScroll(){
+    nav.classList.toggle('scrolled', window.scrollY > 30);
+    var r = pricing.getBoundingClientRect();
+    var inPricing = r.top < window.innerHeight && r.bottom > 0;
+    bar.classList.toggle('show', window.scrollY > window.innerHeight * 0.8 && !inPricing);
+  }
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  // Reveal on scroll
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(es){ es.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target);} }); }, {threshold:.12});
+    document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+  } else { document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); }); }
+})();
+</script>
+</body>
+</html>
